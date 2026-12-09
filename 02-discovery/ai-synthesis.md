@@ -43,7 +43,7 @@ Minor Technical Debt
 
 GPS pin drift of up to 200m in dense urban areas causes incorrect "arrived at stop" auto-detection; onboarding tutorial and in-app help gaps (see Discovery/UX).
 - **Did the AI catch the specific moment of misery / pain point you found in Step 1?:** yes
-- **Did it smooth over a critical frustration into a generic bullet point?:** yes
-- **Did the AI try to suggest features or a roadmap despite the constraints?:** sort of
-- **Logic leak / hallucination #1 (e.g., “AI suggested a new search bar feature, roadmap leak”):** _(not filled in)_
-- **Logic leak / hallucination #2:** _(not filled in)_
+- **Did it smooth over a critical frustration into a generic bullet point?:** no, it did not as it highlighted the risks to critical, high , medium & low appropriately
+- **Did the AI try to suggest features or a roadmap despite the constraints?:** no
+- **Logic leak / hallucination #1 (e.g., “AI suggested a new search bar feature, roadmap leak”):** no
+- **Logic leak / hallucination #2:** no
