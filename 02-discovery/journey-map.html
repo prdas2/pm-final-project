@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic: Diego's future-state journey</title>
+<style>
+:root{--ink:#1c2530;--sub:#4b5866;--paper:#f7f8f6;--card:#ffffff;--line:#d9ded8;--sign:#f2b705;--pain:#9a3b2e;--good:#1f6f5c}
+@media (prefers-color-scheme:dark){:root{--ink:#eef1ee;--sub:#a9b3bd;--paper:#151b22;--card:#1d252e;--line:#33404c;--pain:#e58a7b;--good:#6fcdb5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:40px 24px 56px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 10px;font-weight:700}
+.lede{max-width:70ch;color:var(--sub);margin:0 0 28px}
+.persona{display:grid;gap:4px 24px;grid-template-columns:auto 1fr;max-width:760px;margin:0 0 36px;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--sign);border-radius:0 8px 8px 0}
+.persona dt{color:var(--sub)}
+.persona dd{margin:0}
+.road{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:34px}
+.road::before{content:"";position:absolute;top:13px;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,var(--sign) 0 18px,transparent 18px 30px)}
+.stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 16px 16px}
+.stage .n{position:absolute;top:-34px;left:14px;width:30px;height:30px;border-radius:50%;background:var(--sign);color:#1c2530;font-weight:700;display:grid;place-items:center}
+.stage h3{margin:0 0 12px;font-size:18px}
+.stage.key{border:2px solid var(--sign)}
+.stage .tag{display:inline-block;margin:-4px 0 10px;font-size:13px;color:var(--sub)}
+.row{margin:0 0 12px}
+.row b{display:block;font-size:13px;color:var(--sub);font-weight:600;margin-bottom:2px}
+.row p{margin:0}
+.arrow{color:var(--good);font-weight:700}
+.pain{color:var(--pain)}
+.adv{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.adv div{padding:16px;border-top:4px solid var(--good);background:var(--card);border-radius:0 0 8px 8px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.adv p{margin:0}
+.adv strong{display:block;margin-bottom:4px}
+footer{margin-top:32px;color:var(--sub);font-size:14px;max-width:80ch}
+@media (max-width:900px){.road{grid-template-columns:1fr 1fr;row-gap:48px}.adv{grid-template-columns:1fr}}
+@media (max-width:560px){.road{grid-template-columns:1fr}.road::before{display:none}.persona{grid-template-columns:1fr}}
+@media print{body{font-size:12px}main{padding:16px}.road{grid-template-columns:repeat(4,1fr)}.adv{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Diego's future-state journey: one tap, then on to the next stop</h1>
+<p class="lede">Strategy: reclaim operational simplicity by stripping away legacy noise, so RouteLogic is the fastest tool for everyday work.</p>
+
+<dl class="persona">
+<dt>Persona</dt><dd>Diego, delivery driver (3 years)</dd>
+<dt>Goal</dt><dd>Mark each stop delivered quickly and move on without fighting the app.</dd>
+<dt>Today</dt><dd>At a rainy doorstep, one hand full, he taps through three screens to log a delivery and texts his dispatcher instead (UXR-01, BUG-2055).</dd>
+</dl>
+
+<section class="road" aria-label="Four-stage future-state journey">
+<article class="stage">
+<span class="n">1</span>
+<h3>Start route</h3>
+<div class="row"><b>User action</b><p>Taps Start Route on the home screen <span class="arrow">→</span> route loads with no menu hunting.</p></div>
+<div class="row"><b>Internal state</b><p>Ready and in control.</p></div>
+<div class="row"><b>Pain point addressed</b><p class="pain">Core actions buried 2–3 levels deep (BUG-2079).</p></div>
+</article>
+
+<article class="stage">
+<span class="n">2</span>
+<h3>Navigate</h3>
+<div class="row"><b>User action</b><p>Drives the route with saved local overrides <span class="arrow">→</span> stops fixing the same errors daily.</p></div>
+<div class="row"><b>Internal state</b><p>Trusts the route instead of second-guessing it.</p></div>
+<div class="row"><b>Pain point addressed</b><p class="pain">Route ignores closures and loading docks (BUG-2068).</p></div>
+</article>
+
+<article class="stage key">
+<span class="n">3</span>
+<h3>Complete stop</h3>
+<span class="tag">The former moment of misery</span>
+<div class="row"><b>User action</b><p>Taps Mark Delivered once, one-handed <span class="arrow">→</span> stop logged in seconds, no texting.</p></div>
+<div class="row"><b>Internal state</b><p>Relieved and fast, even in the rain.</p></div>
+<div class="row"><b>Pain point addressed</b><p class="pain">Three taps across three screens (BUG-2055, UXR-01).</p></div>
+</article>
+
+<article class="stage">
+<span class="n">4</span>
+<h3>Move on</h3>
+<div class="row"><b>User action</b><p>Sees confirmation while the photo auto-retries <span class="arrow">→</span> no retakes, no uncertainty.</p></div>
+<div class="row"><b>Internal state</b><p>Confident the work is recorded.</p></div>
+<div class="row"><b>Pain point addressed</b><p class="pain">Silent photo upload failures, no retry or confirmation (BUG-2061).</p></div>
+</article>
+</section>
+
+<section class="adv" aria-label="Competitive advantages over the manual workaround">
+<div><strong>1. Speed</strong><p>One tap is faster than composing and sending a text at every stop.</p></div>
+<div><strong>2. Reliable data</strong><p>Structured status updates give dispatchers accurate delivery records, not scattered messages.</p></div>
+<div><strong>3. Zero dispatcher overhead</strong><p>Status posts automatically, so coordinators stop re-keying texts and can focus on dispatch.</p></div>
+</section>
+
+<footer>
+<p><strong>Value proposition:</strong> a simpler, faster, more intuitive logistics platform that lets teams manage daily operations efficiently while keeping advanced enterprise capabilities, because declining frontline adoption and the risk of losing major customers to simpler competitors make restoring operational efficiency urgent.</p>
+<p>Scope note: this map covers Diego's side of the workflow. Dispatcher sync lag (BUG-2044, BUG-2072) is not addressed here.</p>
+</footer>
+</main>
+</body>
+</html>
