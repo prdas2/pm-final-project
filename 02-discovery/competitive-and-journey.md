@@ -20,4 +20,4 @@ BUG-2055 (High): "Mark delivered" requires 3 taps across 3 screens, with no sing
 UXR-12 (focus group): All seven drivers said speed of core actions matters more than any new feature, which shows Diego's frustration isn't an outlier.
 
 The quote supplies the scene (rain, doorstep, one hand full) and the behavior (texting instead), while the bug report confirms the cause is a real, logged product defect rather than one driver's opinion.
-- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** journey-map.html
+- **Your journey map, a shareable link, or the map file you committed (e.g. journey-map.html):** [journey-map.html](https://github.com/prdas2/pm-final-project/blob/main/02-discovery/journey-map.html)
