@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteLogic Velocity Roadmap</title>
+<style>
+:root{
+  --bg:#f4f5f3;--card:#fff;--ink:#17212b;--sub:#53606d;--line:#d8ddd8;--accent:#f2b705;
+  --qw:#1f7a4d;--qw-bg:#dff1e7;--mp:#1f5fa8;--mp-bg:#dce9f8;--fi:#8a6200;--fi-bg:#fbefc7;--ts:#a33a2b;--ts-bg:#f8dfda;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12181f;--card:#1b242e;--ink:#eef1f3;--sub:#a3afbb;--line:#2f3b47;
+  --qw:#7fd7a6;--qw-bg:#173626;--mp:#8dbcf2;--mp-bg:#172a42;--fi:#f0cd66;--fi-bg:#3a2f10;--ts:#f0a496;--ts-bg:#42201b;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 24px 56px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:4px solid var(--accent);padding-bottom:16px;margin-bottom:20px}
+h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.01em}
+.team{color:var(--sub);margin:4px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.filters button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button:hover{border-color:var(--sub)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible,.card:focus-visible{outline:3px solid var(--mp);outline-offset:2px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.lane h2{margin:0;font-size:20px}
+.lane .when{margin:0 0 12px;color:var(--sub);font-size:14px}
+.lane-head{padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.lane.now .lane-head{border-bottom:3px solid var(--accent)}
+.stack{display:grid;gap:12px;min-height:60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.card:hover{border-color:var(--sub)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.name{font-weight:650;line-height:1.3}
+.id{color:var(--sub);font-weight:500;margin-right:6px}
+.badge{flex:none;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.q-qw{background:var(--qw-bg);color:var(--qw)}
+.q-mp{background:var(--mp-bg);color:var(--mp)}
+.q-fi{background:var(--fi-bg);color:var(--fi)}
+.q-ts{background:var(--ts-bg);color:var(--ts)}
+.why{margin:0;color:var(--sub);font-size:14px}
+.detail{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px}
+.card[aria-expanded="true"] .detail{display:block}
+.detail p{margin:0 0 6px}
+.scores{display:flex;gap:16px;color:var(--sub)}
+.scores b{color:var(--ink)}
+.hint{color:var(--sub);font-size:13px;margin:-12px 0 20px}
+.empty{color:var(--sub);font-size:14px;padding:12px;border:1px dashed var(--line);border-radius:8px}
+.cut{margin-top:44px}
+.cut h2{font-size:20px;margin:0 0 4px}
+.cut>p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.cutlist{display:grid;gap:8px}
+.cutrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ts);border-radius:0 8px 8px 0;padding:10px 14px}
+.cutrow .name{font-weight:600}
+.cutrow .why{grid-column:2}
+@media (max-width:860px){.board{grid-template-columns:1fr}.cutrow{grid-template-columns:1fr}.cutrow .why{grid-column:1}}
+@media print{.filters,.hint{display:none}.card .detail{display:block}body{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>RouteLogic Velocity: Roadmap</h1>
+    <p class="team">Team: 2 engineers, 1 designer, 1 CS lead</p>
+  </div>
+</header>
+
+<div class="filters" id="filters" role="group" aria-label="Filter by quadrant"></div>
+<p class="hint">Select a card to see its value and effort scores.</p>
+
+<main class="board" id="board"></main>
+
+<section class="cut" aria-labelledby="cut-h">
+  <h2 id="cut-h">Cut list</h2>
+  <p>Not planned. Revisit only if the anchors change.</p>
+  <div class="cutlist" id="cutlist"></div>
+</section>
+</div>
+
+<script>
+const QUAD = {
+  qw:{label:"Quick Win",cls:"q-qw"},
+  mp:{label:"Major Project",cls:"q-mp"},
+  fi:{label:"Fill-In",cls:"q-fi"},
+  ts:{label:"Time Sinker",cls:"q-ts"}
+};
+const LANES = [
+  {key:"now",title:"NOW",when:"Pilot: 4 weeks, 3 accounts"},
+  {key:"next",title:"NEXT",when:"GA release: weeks 5-8"},
+  {key:"later",title:"LATER",when:"Backlog"}
+];
+const ITEMS = [
+  {id:"B4",lane:"now",q:"mp",v:5,e:5,src:"M2 Journey Map",name:"Mobile-First Coordinator Dashboard",
+   why:"Drivers don't have to use 3rd party apps anymore, contributing to success metrics.",
+   desc:"Core dispatch, compliance and handoff actions reachable in 2 taps."},
+  {id:"B6",lane:"now",q:"mp",v:4,e:4,src:"M2 Interview",name:"Driver Alert Notifications",
+   why:"Drivers don't have to use 3rd party apps anymore, contributing to success metrics.",
+   desc:"Push alerts for route changes and compliance flags."},
+  {id:"B1",lane:"next",q:"mp",v:5,e:3,src:"M3 Data",name:"One-Click Compliance Checklist",
+   why:"User feedback data showed this feature as the major drop-off in usage.",
+   desc:"Collapse the 14.6-minute compliance step into a smart pre-filled form."},
+  {id:"B3",lane:"next",q:"mp",v:4,e:3,src:"M2 UXR",name:"Shift Handoff Wizard",
+   why:"Guided handoff flow that saves about 6.8 minutes a day.",
+   desc:"Guided handoff flow, saves about 6.8 minutes a day."},
+  {id:"B10",lane:"next",q:"qw",v:4,e:2,src:"CS",name:"In-App Coordinator Training",
+   why:"Reduces app complexity.",
+   desc:"Guided onboarding for new Coordinators."},
+  {id:"B2",lane:"later",q:"fi",v:3,e:2,src:"M3 Data",name:"Smart Daily Report Auto-Fill",
+   why:"Contributing to the success metric.",
+   desc:"AI auto-populates the daily report; review and submit in one click."},
+  {id:"B5",lane:"later",q:"fi",v:3,e:2,src:"M3 Funnel",name:"Step Progress Indicator",
+   why:"Shows where you are in the dispatch workflow; funnel data supports it, but it can wait.",
+   desc:"Shows where you are in the dispatch workflow."}
+];
+const CUT = [
+  {id:"B7",q:"ts",name:"Contextual AI ETA Display",why:"Cut to protect scope. Only 11% adoption today."},
+  {id:"B8",q:"ts",name:"Fleet Analytics Manager View",why:"Cut to protect scope. A Sales/Manager request with no Driver benefit."},
+  {id:"B9",q:"ts",name:"Compliance Audit Trail Export",why:"Cut to protect scope. A Legal/CS request with no effect on in-app completion rate."}
+];
+
+let active = "all";
+const el = (t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!==undefined)n.textContent=x;return n};
+
+function badge(q){return el("span","badge "+QUAD[q].cls,QUAD[q].label)}
+
+function renderFilters(){
+  const box=document.getElementById("filters");box.textContent="";
+  const opts=[["all","All ("+ITEMS.length+")"]].concat(Object.keys(QUAD).map(k=>[k,QUAD[k].label+" ("+ITEMS.filter(i=>i.q===k).length+")"]));
+  opts.forEach(([k,label])=>{
+    const b=el("button","",label);b.type="button";
+    b.setAttribute("aria-pressed",String(active===k));
+    b.onclick=()=>{active=k;renderFilters();renderBoard()};
+    box.appendChild(b);
+  });
+}
+
+function card(i){
+  const c=el("button","card");c.type="button";c.setAttribute("aria-expanded","false");
+  const top=el("div","top");
+  const nm=el("div","name");nm.appendChild(el("span","id",i.id));nm.appendChild(document.createTextNode(i.name));
+  top.appendChild(nm);top.appendChild(badge(i.q));
+  c.appendChild(top);c.appendChild(el("p","why",i.why));
+  const d=el("div","detail");
+  d.appendChild(el("p","",i.desc));
+  d.appendChild(el("p","","Evidence: "+i.src));
+  const s=el("div","scores");
+  [["Value",i.v],["Effort",i.e]].forEach(([l,v])=>{const sp=el("span");sp.appendChild(document.createTextNode(l+" "));sp.appendChild(el("b","",v+"/5"));s.appendChild(sp)});
+  d.appendChild(s);c.appendChild(d);
+  c.onclick=()=>c.setAttribute("aria-expanded",String(c.getAttribute("aria-expanded")!=="true"));
+  return c;
+}
+
+function renderBoard(){
+  const board=document.getElementById("board");board.textContent="";
+  LANES.forEach(l=>{
+    const lane=el("section","lane "+l.key);
+    const head=el("div","lane-head");head.appendChild(el("h2","",l.title));head.appendChild(el("p","when",l.when));
+    lane.appendChild(head);
+    const st=el("div","stack");
+    const items=ITEMS.filter(i=>i.lane===l.key&&(active==="all"||i.q===active));
+    if(!items.length)st.appendChild(el("div","empty","No features match this filter."));
+    items.forEach(i=>st.appendChild(card(i)));
+    lane.appendChild(st);board.appendChild(lane);
+  });
+}
+
+function renderCut(){
+  const box=document.getElementById("cutlist");
+  CUT.forEach(i=>{
+    const r=el("div","cutrow");
+    const nm=el("div","name");nm.appendChild(el("span","id",i.id));nm.appendChild(document.createTextNode(i.name));
+    r.appendChild(nm);r.appendChild(badge(i.q));r.appendChild(el("div","why",i.why));
+    box.appendChild(r);
+  });
+}
+
+renderFilters();renderBoard();renderCut();
+</script>
+</body>
+</html>
