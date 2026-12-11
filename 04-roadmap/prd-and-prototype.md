@@ -1,17 +1,18 @@
 # PRD & Prototype Sprint (Module 4)
 
-> **Module 4 · Lab 2.** Repo file `04-roadmap/prd-and-prototype.md`, part of your submission.
-> Do the lab in the **Module 4 · Lab 2 Guide** (linked from the Module 4 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It deepens the top feature from your `roadmap-prd-prototype.md`.
-
 ## Pick & scope with MoSCoW
-- **The "Now" feature you are scoping (name and one-line core description):** _(not filled in)_
-- **Your finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What you demoted from Must to Should or Won't, and why:** _(not filled in)_
+- **The “Now” feature I’m scoping (name + one-line core description):** Drivers Alert notification system -
+Push notifications that instantly alert drivers to route changes and compliance flags, so they never act on a stale route.
+- **My finalized Must-Haves (after overriding the AI):** US-1: Get alerted when my route changes
+US-2: See the current route when I open the app
+US-3: Keep my stops safe when an alert arrives
+US-4: Turn on notifications easily
+- **What I demoted from Must → Should/Won’t, and why:** AI-prioritized or predictive alerts.
+This is not necessary as it is not contributing to the success metrics or the guardrail metrics
 
 ## Generate your Simplified PRD
-- **One thing your PRD makes explicit that a vague brief would have missed:** _(not filled in)_
+- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
 
 ## Prompt-to-prototype sprint
-- **Where the prototype revealed a gap in your PRD logic (what you updated):** _(not filled in)_
-- **Your prototype, as a link or a screenshot:** _(not filled in)_
+- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** _(not filled in)_
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** _(not filled in)_
