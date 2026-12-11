@@ -1,24 +1,15 @@
-# Roadmap, PRD & Prototype (Module 4)
+# PRD & Prototype Sprint (Module 4)
 
-> **Module 4 · ★ Deliverable 4.** Repo file `04-roadmap/roadmap-prd-prototype.md`, part of your submission.
-> Do the lab in the **Module 4 · Lab 1 Guide** (linked from the Module 4 deck), then click **Copy as Markdown** and paste over this file, or click **Download .md** and upload the file here. Commit it either way.
-> It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Lab 2 PRD sprint lands in `prd-and-prototype.md`.)
+## Pick & scope with MoSCoW
+- **The “Now” feature I’m scoping (name + one-line core description):** Drivers Alert notification system -
+Push notifications that instantly alert drivers to route changes and compliance flags, so they never act on a stale route.
+- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
+- **What I demoted from Must → Should/Won’t, and why:** _(not filled in)_
 
-## Your strategic anchors
-- **Persona (Module 2): who are you solving for?:** _(not filled in)_
-- **Primary success metric (Module 3): your leading indicator:** _(not filled in)_
-- **Moment of misery (Module 2): the specific friction blocking the goal:** _(not filled in)_
-- **Guardrail metric (Module 3): what must not drop or break:** _(not filled in)_
+## Generate your Simplified PRD
+- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
 
-## Scan the backlog & set a human baseline
-- **Your instinctive "quick wins" before touching the AI (2 to 3 feature IDs and why):** _(not filled in)_
-
-## Audit, override & decide
-- **Where you overrode the AI (feature, old and new score, why):** _(not filled in)_
-- **Did the AI over-value a Sales or Engineering request your Module 2 interviews do not support?:** _(not filled in)_
-- **Did it underweight something your Module 3 cohort or funnel data strongly supports?:** _(not filled in)_
-
-## Generate your interactive roadmap
-- **Your "Now" lane: the 2 to 3 quick wins you will build first:** _(not filled in)_
-- **What you cut, and the "no" you are protecting the scope from:** _(not filled in)_
-- **Prototype or roadmap screenshot link:** _(not filled in)_
+## Prompt-to-prototype sprint
+- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** _(not filled in)_
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):**
+- <img width="1087" height="766" alt="image" src="https://github.com/user-attachments/assets/f9b8b6c5-f0da-4cbf-8514-8a1683946c95" />
