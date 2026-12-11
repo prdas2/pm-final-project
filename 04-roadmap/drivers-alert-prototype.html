@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RouteLogic Driver Alerts: prototype</title>
+<meta name="claude:search" content="Interactive prototype of a driver route-change alert flow for a logistics app called RouteLogic. A phone mockup shows a lock-screen alert, an updated route screen with highlighted changes, and a confirmation. A test panel simulates dispatch changes, sync delay, blocked push and offline mode.">
+<style>
+:root{--bg:#f2f4f1;--panel:#fff;--ink:#16202a;--sub:#566371;--line:#d6dcd6;--accent:#f2b705;--add:#1f7a4d;--add-bg:#dff1e7;--mov:#1f5fa8;--mov-bg:#dce9f8;--rem:#a33a2b;--rem-bg:#f8dfda;--warn-bg:#fbefc7;--warn:#7a5700;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11171d;--panel:#1b242e;--ink:#eef1f3;--sub:#a3afbb;--line:#2f3b47;--add:#7fd7a6;--add-bg:#173626;--mov:#8dbcf2;--mov-bg:#172a42;--rem:#f0a496;--rem-bg:#42201b;--warn-bg:#3a2f10;--warn:#f0cd66}}
+:root[data-theme="dark"]{--bg:#11171d;--panel:#1b242e;--ink:#eef1f3;--sub:#a3afbb;--line:#2f3b47;--add:#7fd7a6;--add-bg:#173626;--mov:#8dbcf2;--mov-bg:#172a42;--rem:#f0a496;--rem-bg:#42201b;--warn-bg:#3a2f10;--warn:#f0cd66}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--sub);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:372px 1fr;gap:28px;align-items:start}
+.phone{width:372px;max-width:100%;height:660px;border:10px solid #1c2630;border-radius:34px;background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;justify-content:space-between;padding:8px 18px;font-size:12px;color:var(--sub);flex:none}
+.screen{flex:1;overflow:auto;padding:12px 14px 16px}
+.screen.lock{display:flex;flex-direction:column;background:linear-gradient(#26323f,#16202a);color:#fff}
+.clock{text-align:center;font-size:44px;font-weight:300;margin:28px 0 24px}
+.notif{width:100%;text-align:left;font:inherit;border:0;color:#16202a;background:#f4f6f4;border-radius:14px;padding:12px 14px;cursor:pointer}
+.notif small{color:#566371;display:block}
+.notif b{display:block;margin:2px 0}
+.none{text-align:center;color:#b9c3cc}
+.link{margin-top:auto;align-self:center;background:none;border:1px solid #6b7a88;color:#dfe5ea;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.banner{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.banner button,.btn{font:inherit;font-weight:600;border:0;border-radius:10px;background:var(--accent);color:#16202a;padding:10px 14px;cursor:pointer}
+.btn.big{width:100%;margin-top:12px;padding:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:baseline}
+.head h2{margin:0;font-size:18px}
+.stat{font-size:13px;color:var(--sub)}
+.stat.warn{color:var(--warn);font-weight:600}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--add)}
+.stop{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.stop .n{flex:1;min-width:0}
+.stop small{display:block;color:var(--sub)}
+.stop.done{opacity:.5}
+.stop.done .n b{text-decoration:line-through}
+.tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+.t-add{background:var(--add-bg);color:var(--add)}.t-mov{background:var(--mov-bg);color:var(--mov)}.t-rem{background:var(--rem-bg);color:var(--rem)}
+.stop.added{border-color:var(--add)}.stop.moved{border-color:var(--mov)}.stop.removed{border-color:var(--rem);text-decoration:line-through;opacity:.7}
+.stop .btn{padding:6px 10px;font-size:13px}
+.sec{font-size:12px;color:var(--sub);margin:10px 0 4px}
+.confirm{text-align:center;padding-top:90px}
+.confirm .ok{width:64px;height:64px;border-radius:50%;background:var(--add-bg);color:var(--add);font-size:34px;display:grid;place-items:center;margin:0 auto 16px}
+.confirm h2{margin:0 0 6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.panel h3{margin:0 0 10px;font-size:16px}
+.panel label{display:flex;gap:8px;align-items:center;margin:6px 0;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.log{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:190px;overflow:auto;margin:0;padding:0;list-style:none}
+.log li{padding:2px 0;border-bottom:1px dashed var(--line)}
+.ev{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px}
+.ev b{text-align:right}
+:focus-visible{outline:3px solid var(--mov);outline-offset:2px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.phone{margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Driver Alert Notifications: prototype</h1>
+<p class="sub">Play Diego. Use the test panel to act as dispatch, then follow the alert on the phone. All data is mocked and lives in memory only.</p>
+<div class="grid">
+  <div class="phone" id="phone" aria-live="polite"></div>
+  <div>
+    <div class="panel">
+      <h3>Test panel (dispatch side)</h3>
+      <div class="row">
+        <button class="btn" data-act="dispatch">Dispatch changes route</button>
+        <button class="btn ghost" data-act="reset">Reset</button>
+      </div>
+      <label><input type="checkbox" data-opt="sync"> Slow sync: route takes 3 s to load after opening</label>
+      <label><input type="checkbox" data-opt="push"> Block push: only the in-app banner appears</label>
+      <label><input type="checkbox" data-opt="offline"> Driver offline: alert is queued</label>
+      <label><input type="checkbox" data-opt="long"> Long route: 42 stops</label>
+    </div>
+    <div class="panel">
+      <h3>Evals (live)</h3>
+      <div class="ev" id="ev"></div>
+    </div>
+    <div class="panel">
+      <h3>Event log</h3>
+      <ul class="log" id="log"></ul>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const ST=["Coolsingel","Westblaak","Witte de Withstraat","Kruiskade","Mauritsweg","Nieuwe Binnenweg","Oostzeedijk","Hoogstraat"];
+const NEWA=["Lloydstraat 41, Rotterdam","Katendrechtse Lagedijk 77, Rotterdam","Veerlaan 12, Rotterdam","Wilhelminakade 5, Rotterdam"];
+const S={};
+function stops(n){const a=[];for(let i=1;i<=n;i++)a.push({id:"S"+i,addr:ST[i%ST.length]+" "+(10+i*7)+", Rotterdam"});return a}
+function reset(keep){
+  const o=keep||{};
+  Object.assign(S,{screen:"lock",client:stops(o.long?42:8),server:null,delivered:new Set(),alert:null,bannerPending:false,syncing:false,
+    shown:null,lastSent:0,changeN:0,uid:0,log:[],pendingOffline:false,openAt:0,ackTime:null,taps:null,labels:0,
+    sync:!!o.sync,push:!!o.push,offline:!!o.offline,long:!!o.long});
+  S.server=S.client.slice();
+  [0,1].forEach(i=>S.delivered.add(S.client[i].id));
+}
+const T=ts=>new Date(ts||Date.now()).toTimeString().slice(0,8);
+const L=m=>{S.log.unshift(T()+"  "+m)};
+function diff(a,b){
+  const ai=a.map(s=>s.id),bi=b.map(s=>s.id);
+  const added=b.filter(s=>!ai.includes(s.id)),removed=a.filter(s=>!bi.includes(s.id));
+  const ca=ai.filter(x=>bi.includes(x)),cb=bi.filter(x=>ai.includes(x));
+  const seq=ca.map(x=>cb.indexOf(x)),len=seq.map(()=>1),prev=seq.map(()=>-1);
+  for(let i=0;i<seq.length;i++)for(let j=0;j<i;j++)if(seq[j]<seq[i]&&len[j]+1>len[i]){len[i]=len[j]+1;prev[i]=j}
+  let k=len.indexOf(Math.max(0,...len));const keep=new Set();
+  while(k>=0){keep.add(k);k=prev[k]}
+  const moved=ca.filter((x,i)=>!keep.has(i));
+  return{added,removed,moved:new Set(moved)};
+}
+function summary(d){
+  try{
+    const p=[];
+    if(d.added.length)p.push(d.added.length+(d.added.length>1?" stops added":" stop added"));
+    if(d.removed.length)p.push(d.removed.length+(d.removed.length>1?" stops removed":" stop removed"));
+    if(d.moved.size)p.push(d.moved.size+(d.moved.size>1?" stops moved":" stop moved"));
+    return p.length?p.join(", "):"Route updated";
+  }catch(e){return "Route updated"}
+}
+function mutate(r,n){
+  r=r.slice();
+  const mk=()=>{S.uid++;return{id:"N"+S.uid,addr:NEWA[S.uid%NEWA.length]}};
+  const live=r.filter(s=>!S.delivered.has(s.id));
+  if(n===0){
+    const rm=live[2];r.splice(r.indexOf(rm),1);
+    const at=r.indexOf(live[0])+2;r.splice(at,0,mk(),mk());
+    const mv=r.splice(r.length-2,1)[0];r.splice(r.indexOf(live[0])+1,0,mv);
+  }else{
+    r.splice(r.length-1,0,mk());
+    const orig=live.filter(s=>s.id[0]==="S");const rm=orig[orig.length-3]||orig[orig.length-1];r.splice(r.indexOf(rm),1);
+  }
+  return r;
+}
+function dispatch(){
+  S.server=mutate(S.server,S.changeN++);
+  L("Dispatch saved a route change");
+  if(S.offline){S.pendingOffline=true;L("Driver offline: alert queued");return render()}
+  deliver();render();
+}
+function deliver(){
+  const now=Date.now();
+  if(S.push){S.bannerPending=true;L("Push blocked: in-app banner on next open");return}
+  const merged=S.alert&&now-S.lastSent<60000;
+  S.alert={t:now};S.lastSent=now;
+  L(merged?"Changes merged into one alert (within 60 s)":"Alert sent");
+  L("Alert delivered");
+}
+function applyServer(){
+  const d=diff(S.client,S.server);
+  S.shown=d;S.client=S.server.slice();S.syncing=false;
+  L("Route updated on device: "+summary(d));
+  render();
+}
+function openRoute(src){
+  S.screen="route";S.openAt=Date.now();S.taps=1;
+  L(src+" opened");
+  if(S.sync){S.syncing=true;S.labels++;render();setTimeout(applyServer,3000)}else applyServer();
+}
+function ack(){
+  S.ackTime=((Date.now()-S.openAt)/1000).toFixed(1);
+  L("Driver acknowledged the route change");
+  S.alert=null;S.bannerPending=false;S.screen="confirm";
+  render();
+  setTimeout(()=>{if(S.screen==="confirm"){S.screen="route";S.shown=null;render()}},2600);
+}
+function stopRow(s,cls,tag,first){
+  const done=S.delivered.has(s.id);
+  return '<div class="stop '+cls+(done?" done":"")+'"><div class="n"><b>'+s.id+'</b><small>'+s.addr+'</small></div>'+
+    (tag?'<span class="tag '+tag[0]+'">'+tag[1]+'</span>':'')+
+    (first&&!done?'<button class="btn" data-act="deliver" data-id="'+s.id+'">Delivered</button>':'')+'</div>';
+}
+function phone(){
+  if(S.screen==="lock"){
+    const d=diff(S.client,S.server);
+    return '<div class="bar"><span>RouteLogic</span><span>'+(S.offline?"No signal":"4G")+'</span></div>'+
+    '<div class="screen lock"><div class="clock">'+T().slice(0,5)+'</div>'+
+    (S.alert?'<button class="notif" data-act="alert"><small>RouteLogic · now</small><b>Route changed</b>'+summary(d)+'</button>':'<p class="none">No new notifications</p>')+
+    '<button class="link" data-act="openapp">Open RouteLogic</button></div>';
+  }
+  if(S.screen==="confirm"){
+    const n=S.shown?S.shown.added.length+S.shown.removed.length+S.shown.moved.size:0;
+    return '<div class="bar"><span>RouteLogic</span><span>4G</span></div><div class="screen confirm"><div class="ok" aria-hidden="true">✓</div><h2>You’re on the latest route.</h2><p class="stat">'+n+' change'+(n===1?"":"s")+' applied · progress saved ('+S.delivered.size+' delivered)</p><p class="stat">Returning to your route…</p></div>';
+  }
+  const pendingKnown=!S.shown&&!S.offline&&(S.alert||S.bannerPending);
+  const d=diff(S.client,S.server);
+  const status=S.syncing?'<span class="stat warn">Syncing…</span>':S.offline?'<span class="stat warn">Offline, last updated '+T(S.clientAt||Date.now())+'</span>':'<span class="stat">'+(S.shown?"Updated just now":"Up to date")+'</span>';
+  let list="";
+  const sh=S.shown;
+  const first=S.client.find(s=>!S.delivered.has(s.id));
+  S.client.forEach(s=>{
+    let cls="",tag=null;
+    if(sh&&sh.added.some(a=>a.id===s.id)){cls="added";tag=["t-add","Added"]}
+    else if(sh&&sh.moved.has(s.id)){cls="moved";tag=["t-mov","Moved"]}
+    list+=stopRow(s,cls,tag,first&&first.id===s.id);
+  });
+  if(sh&&sh.removed.length){list+='<div class="sec">Removed from your route</div>'+sh.removed.map(s=>'<div class="stop removed"><div class="n"><b>'+s.id+'</b><small>'+s.addr+'</small></div><span class="tag t-rem">Removed</span></div>').join("")}
+  const pct=Math.round(S.delivered.size/S.client.length*100);
+  return '<div class="bar"><span>RouteLogic</span><span>'+(S.offline?"No signal":"4G")+'</span></div><div class="screen">'+
+    (pendingKnown?'<div class="banner"><span>Route changed: '+summary(d)+'</span><button data-act="banner">View route</button></div>':'')+
+    '<div class="head"><h2>Today’s route</h2>'+status+'</div>'+
+    '<div class="stat">'+S.delivered.size+' of '+S.client.length+' delivered</div><div class="prog"><i style="width:'+pct+'%"></i></div>'+
+    '<div'+(S.syncing?' style="opacity:.45"':'')+'>'+list+'</div>'+
+    (S.shown?'<button class="btn big" data-act="ack"'+(S.syncing?" disabled":"")+'>Got it, continue route</button>':'')+'</div>';
+}
+function render(){
+  document.getElementById("phone").innerHTML=phone();
+  document.getElementById("log").innerHTML=S.log.map(x=>"<li>"+x+"</li>").join("")||"<li>No events yet</li>";
+  document.getElementById("ev").innerHTML=
+    "<span>Taps from alert to updated route</span><b>"+(S.taps===null?"–":S.taps)+" (target 1)</b>"+
+    "<span>Open to acknowledged</span><b>"+(S.ackTime===null?"–":S.ackTime+" s")+"</b>"+
+    "<span>Syncing/offline labels shown</span><b>"+S.labels+"</b>"+
+    "<span>Stops delivered (kept across changes)</span><b>"+S.delivered.size+" of "+S.client.length+"</b>";
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act;
+  if(a==="dispatch")dispatch();
+  else if(a==="reset"){reset({sync:S.sync,push:S.push,offline:S.offline,long:S.long});render()}
+  else if(a==="alert")openRoute("Alert");
+  else if(a==="openapp"){S.screen="route";if(S.offline){S.labels++;if(!S.clientAt)S.clientAt=Date.now()}L("App opened");render()}
+  else if(a==="banner")openRoute("In-app banner");
+  else if(a==="ack")ack();
+  else if(a==="deliver"){S.delivered.add(b.dataset.id);render()}
+});
+document.addEventListener("change",e=>{
+  const o=e.target.dataset.opt;if(!o)return;
+  const v=e.target.checked;
+  if(o==="long"){reset({sync:S.sync,push:S.push,offline:S.offline,long:v});render();return}
+  S[o]=v;
+  if(o==="offline"){
+    if(v){S.clientAt=Date.now();L("Driver went offline")}
+    else{L("Driver back online");if(S.pendingOffline){S.pendingOffline=false;deliver()}}
+  }
+  render();
+});
+reset();render();
+</script>
+</body>
+</html>
