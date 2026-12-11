@@ -1,15 +1,20 @@
-# PRD & Prototype Sprint (Module 4)
+# Roadmap, PRD & Prototype (Module 4)
 
-## Pick & scope with MoSCoW
-- **The “Now” feature I’m scoping (name + one-line core description):** Drivers Alert notification system -
-Push notifications that instantly alert drivers to route changes and compliance flags, so they never act on a stale route.
-- **My finalized Must-Haves (after overriding the AI):** _(not filled in)_
-- **What I demoted from Must → Should/Won’t, and why:** _(not filled in)_
+## Your strategic anchors
+- **Persona (M2), who are you solving for?:** Driver
+- **Primary success metric (M3), your leading indicator:** In-app completion rate
+- **Moment of misery (M2), the specific friction blocking the goal:** Multiple taps
+- **Guardrail metric (M3), what must not drop or break:** Crash rate / crash-free sessions
 
-## Generate your Simplified PRD
-- **One thing my PRD makes explicit that a vague brief would have missed:** _(not filled in)_
+## Scan the backlog & set a human baseline
+- **My instinctive “quick wins” before touching the AI (2 to 3 feature IDs + why):** B6 is the most important feature for drivers thereby saving a lot of manual steps for the drivers and making the usage easy. B10 ,B2 is quick win because we have several tools for the training and drivers would easily be guided about the training so that they don't quit the app due to complexity
 
-## Prompt-to-prototype sprint
-- **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** _(not filled in)_
-- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):**
-- <img width="1087" height="766" alt="image" src="https://github.com/user-attachments/assets/f9b8b6c5-f0da-4cbf-8514-8a1683946c95" />
+## Audit, override & decide
+- **Where did you override the AI? (feature + old vs. new score + why):** _(not filled in)_
+- **Did the AI over-value a Sales/Eng request your M2 interviews don’t support?:** _(not filled in)_
+- **Did it underweight something your M3 cohort/funnel data strongly supports?:** _(not filled in)_
+
+## Generate your interactive roadmap
+- **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** _(not filled in)_
+- **What I cut, and the “no” I’m protecting the scope from:** _(not filled in)_
+- **Prototype/roadmap screenshot link (paste into your deliverables):** _(not filled in)_
