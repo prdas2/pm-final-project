@@ -17,4 +17,4 @@
 ## Generate your interactive roadmap
 - **My “Now” lane (this sprint), the 2 to 3 quick wins I’ll build first:** _(not filled in)_
 - **What I cut, and the “no” I’m protecting the scope from:** _(not filled in)_
-- **Prototype/roadmap screenshot link (paste into your deliverables):** _(not filled in)_
+- **Prototype/roadmap screenshot link (paste into your deliverables):** (https://github.com/prdas2/pm-final-project/blob/main/04-roadmap/Route%20Logic%20Velocity%20%3A%20Roadmap)
