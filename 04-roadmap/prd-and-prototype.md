@@ -15,4 +15,6 @@ This is not necessary as it is not contributing to the success metrics or the gu
 
 ## Prompt-to-prototype sprint
 - **Where did the prototype reveal a gap in my PRD logic? (what I had to update):** _(not filled in)_
-- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** _(not filled in)_
+- **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):
+- <img width="1087" height="766" alt="image" src="https://github.com/user-attachments/assets/f526d038-5615-4e7f-8b17-28d30e0a2865" />
+
